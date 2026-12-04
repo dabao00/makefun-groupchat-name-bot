@@ -8,6 +8,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "Me, the Judge AI, and the $2 We're Both Pretending Isn't the Point";
 
+const CHAR_LIMIT = 140;
+const entryLen = [...ENTRY].length;
+if (ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
+  console.error(
+    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit.`,
+  );
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
